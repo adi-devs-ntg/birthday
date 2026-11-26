@@ -1,0 +1,8 @@
+.agents/
+.netlify/
+/*.jpg
+/*.mp3
+/Screenshot*
+assets/cats/*.jpg
+assets/photos/Screenshot*
+assets/photos/WhatsApp*

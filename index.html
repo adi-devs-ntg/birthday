@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise for Jayesh</title>
+  <meta name="description" content="A birthday surprise made with love by your wife for Jayesh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Torn Paper Top Edge -->
+  <div class="torn-edge torn-edge--top" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path
+        class="torn-dark"
+        d="M0,0 L1440,0 L1440,32 C1380,38 1330,20 1265,28 C1200,36 1140,16 1080,26 C1010,38 960,18 890,26 C820,34 760,14 690,24 C620,34 560,18 495,28 C430,38 365,16 300,28 C235,40 170,20 105,30 C55,37 25,27 0,30 Z"
+      />
+      <path
+        class="torn-light"
+        d="M0,28 C45,35 85,20 140,28 C205,38 260,16 325,26 C390,36 445,20 515,30 C585,40 645,18 715,28 C785,38 845,20 915,30 C985,40 1050,18 1120,28 C1190,38 1255,20 1320,28 C1375,36 1410,24 1440,28 L1440,42 C1370,48 1315,30 1245,40 C1175,50 1110,28 1040,38 C970,48 910,28 840,36 C770,44 705,26 635,36 C565,46 500,28 430,38 C360,48 295,26 225,38 C155,50 80,32 0,40 Z"
+      />
+    </svg>
+  </div>
+
+  <!-- Confetti Burst Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Looping Background Audio -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- Asset Preloader Overlay -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader-card">
+      <svg class="bow-icon preloader-bow" viewBox="0 0 120 76" aria-hidden="true">
+        <path d="M58,36 C38,14 12,12 10,28 C8,42 32,48 58,40 Z" fill="#E38D9B" />
+        <path d="M62,36 C82,14 108,12 110,28 C112,42 88,48 62,40 Z" fill="#E38D9B" />
+        <path d="M56,42 L30,70 L44,72 L58,46 Z" fill="#D47484" />
+        <path d="M64,42 L90,70 L76,72 L62,46 Z" fill="#D47484" />
+        <ellipse cx="60" cy="38" rx="9" ry="8" fill="#C25D70" />
+      </svg>
+      <h2 class="preloader-title">Preparing your surprise...</h2>
+      <p class="preloader-sub">Downloading memories for a smooth experience, please wait</p>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="progress-text" class="progress-text">0%</span>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <!-- STEP 1: INITIAL SURPRISE SCREEN -->
+    <section id="screen-intro" class="screen" aria-labelledby="intro-heading" hidden>
+      <div class="gate-card">
+        <div class="sparkle-row" aria-hidden="true">
+          <span class="star-icon">★</span>
+          <span class="star-icon star-icon--sm">★</span>
+          <span class="star-icon">★</span>
+        </div>
+
+        <div class="cat-cutout-wrap cat-cutout-wrap--float">
+          <img
+            src="assets/cats/cat-surprise.png"
+            alt="Cute blushing sticker with pink bows and hearts"
+            class="cat-cutout cat-cutout--intro draggable-cat"
+          />
+        </div>
+
+        <p class="eyebrow-tag">For Jayesh</p>
+        <h1 id="intro-heading" class="gate-title">
+          I have a surprise for you.<br />
+          <span class="gate-subtitle">Do you want to see?</span>
+        </h1>
+
+        <div class="button-row">
+          <button type="button" id="btn-yes" class="btn btn--primary">
+            Yes, show me!
+          </button>
+          <button type="button" id="btn-no" class="btn btn--secondary">
+            No
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: ANGRY STICKER SCREEN (IF "NO" IS CLICKED) -->
+    <section id="screen-no" class="screen" aria-labelledby="no-heading" hidden>
+      <div class="gate-card gate-card--angry">
+        <div class="cat-cutout-wrap">
+          <img
+            src="assets/cats/cat-angry.png"
+            alt="Grumpy sticker with a pink bow"
+            class="cat-cutout cat-cutout--angry draggable-cat"
+          />
+        </div>
+
+        <h2 id="no-heading" class="gate-title">
+          Excuse me?!
+        </h2>
+        <p class="gate-copy">
+          Wrong answer, Jayesh! You don't actually have a choice—go back and say yes.
+        </p>
+
+        <div class="button-row">
+          <button type="button" id="btn-try-again" class="btn btn--primary">
+            Try Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: MAIN BIRTHDAY CELEBRATION PAGE -->
+    <section id="screen-main" class="screen screen--main" aria-labelledby="main-heading" hidden>
+      <!-- Scattered Draggable Stickers -->
+      <div class="sticker-layer" aria-label="Draggable stickers">
+        <img
+          src="assets/cats/cat-beluga.png"
+          alt="Polite smiling sticker"
+          class="scattered-cat scattered-cat--tl draggable-cat"
+          title="Drag me!"
+        />
+        <img
+          src="assets/cats/cat-cool.png"
+          alt="Cool sticker with sunglasses"
+          class="scattered-cat scattered-cat--tr draggable-cat"
+          title="Drag me!"
+        />
+        <img
+          src="assets/cats/cat-cake.png"
+          alt="Sticker with a strawberry cake"
+          class="scattered-cat scattered-cat--bl draggable-cat"
+          title="Drag me!"
+        />
+        <img
+          src="assets/cats/cat-surprise.png"
+          alt="Cute smiling sticker with pink bows"
+          class="scattered-cat scattered-cat--br draggable-cat"
+          title="Drag me!"
+        />
+      </div>
+
+      <!-- Hero Banner -->
+      <header class="hero-section">
+        <div class="hero-stars" aria-hidden="true">
+          <span class="star-icon">★</span>
+          <span class="star-icon star-icon--sm">★</span>
+          <span class="star-icon star-icon--xs">★</span>
+        </div>
+
+        <div class="hero-title-wrap">
+          <svg class="bow-icon" viewBox="0 0 120 76" aria-hidden="true">
+            <path d="M58,36 C38,14 12,12 10,28 C8,42 32,48 58,40 Z" fill="#E38D9B" />
+            <path d="M62,36 C82,14 108,12 110,28 C112,42 88,48 62,40 Z" fill="#E38D9B" />
+            <path d="M56,42 L30,70 L44,72 L58,46 Z" fill="#D47484" />
+            <path d="M64,42 L90,70 L76,72 L62,46 Z" fill="#D47484" />
+            <ellipse cx="60" cy="38" rx="9" ry="8" fill="#C25D70" />
+          </svg>
+          <h1 id="main-heading" class="hero-title">
+            Happy Birthday,<br />
+            <span>Jayesh</span>
+          </h1>
+        </div>
+
+        <p class="hero-lead">
+          Wishing the sweetest, happiest, and most unforgettable day to someone who makes
+          every ordinary moment feel brighter.
+        </p>
+
+        <!-- Side-by-side: Birthday Sticker + Single Photo Frame -->
+        <div class="hero-showcase">
+          <div class="hero-cat-col">
+            <img
+              src="assets/cats/cat-birthday.png"
+              alt="Birthday sticker holding a cake and red tulips"
+              class="hero-cat-cutout draggable-cat"
+              title="Drag me!"
+            />
+          </div>
+
+          <figure class="hero-polaroid">
+            <img
+              src="assets/cats/cat-tulips.png"
+              alt="Sticker holding pink tulips"
+              class="corner-cat corner-cat--top draggable-cat"
+              title="Drag me!"
+            />
+            <div class="hero-photo-frame">
+              <img
+                src="assets/photos/jayesh-photo.png"
+                alt="Photo of Jayesh"
+                class="hero-photo"
+              />
+            </div>
+            <figcaption class="polaroid-caption">The Birthday Boy ✨</figcaption>
+            <img
+              src="assets/cats/cat-bouquets.png"
+              alt="Sticker holding flower bouquets"
+              class="corner-cat corner-cat--bottom draggable-cat"
+              title="Drag me!"
+            />
+          </figure>
+        </div>
+
+        <div class="hero-note-card">
+          <span class="note-label">Today's Vibe</span>
+          <p>
+            Lots of cake, warm smiles, zero stress, and endless love from your wife today!
+            (Psst: keep scrolling for a special surprise ✨)
+          </p>
+          <button type="button" id="btn-confetti" class="btn btn--soft">
+            Celebrate Again ✨
+          </button>
+        </div>
+      </header>
+
+      <!-- Scroll-Driven Cinematic Video Section -->
+      <section id="cinema-track" class="cinema-track" aria-labelledby="video-heading">
+        <div id="cinema-stage" class="cinema-stage">
+          <div id="cinema-title" class="cinema-step cinema-step--title">
+            <span class="section-kicker">Special Moment</span>
+            <h2 id="video-heading" class="cinema-heading">A Little Video For You</h2>
+          </div>
+
+          <div id="cinema-rotate" class="cinema-step cinema-step--rotate">
+            <div class="rotate-badge" aria-hidden="true">📱↻</div>
+            <p class="rotate-text">Rotate your phone</p>
+            <span class="rotate-subtext">Keep scrolling to watch</span>
+          </div>
+
+          <div id="cinema-video-wrap" class="cinema-video-wrap">
+            <div class="cinema-scroll-hint" aria-hidden="true">Scroll ↓</div>
+            <video
+              id="memory-video"
+              class="cinema-video"
+              src="assets/photos/jayesh-video.mp4"
+              muted
+              playsinline
+              loop
+              preload="auto"
+            >
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paragraphs of Wishes -->
+      <section class="section-block" aria-labelledby="wishes-heading">
+        <div class="section-header">
+          <span class="section-kicker">Little Love Notes</span>
+          <h2 id="wishes-heading" class="section-title">Wishes From the Heart</h2>
+        </div>
+
+        <div class="wishes-stack">
+          <article class="wish-card">
+            <img
+              src="assets/cats/cat-bouquets.png"
+              alt="Sticker holding three flower bouquets"
+              class="wish-cat draggable-cat"
+              title="Drag me!"
+            />
+            <div class="wish-body">
+              <h3 class="wish-heading">Dear Jayesh,</h3>
+              <p>
+                Happy Birthday to someone who brings so much warmth, laughter, and calm
+                into the lives of everyone lucky enough to know you. Seeing how happy you
+                make your wife and how effortlessly you care for the people around you
+                is something truly special.
+              </p>
+            </div>
+          </article>
+
+          <article class="wish-card wish-card--reverse">
+            <img
+              src="assets/cats/cat-cake.png"
+              alt="Sticker in a red party hat next to a strawberry cake"
+              class="wish-cat draggable-cat"
+              title="Drag me!"
+            />
+            <div class="wish-body">
+              <h3 class="wish-heading">A Year Full of Good Things</h3>
+              <p>
+                May this new year bring you quiet mornings, big wins, endless inside jokes,
+                and every single thing you've been wishing for. You deserve days that feel
+                light, dreams that come easy, and a lifetime of moments worth celebrating.
+              </p>
+            </div>
+          </article>
+
+          <article class="wish-card">
+            <img
+              src="assets/cats/cat-tulips.png"
+              alt="Sticker with a pink flower holding pink tulips"
+              class="wish-cat draggable-cat"
+              title="Drag me!"
+            />
+            <div class="wish-body">
+              <h3 class="wish-heading">Always Rooting For You</h3>
+              <p>
+                Never stop being the kind, genuine, and wonderful person you are. No matter
+                how busy life gets, remember you are deeply appreciated, endlessly loved
+                by your wife, and always celebrated—especially today!
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Extra Stickers Section -->
+      <section class="section-block" aria-labelledby="committee-heading">
+        <div class="section-header">
+          <span class="section-kicker">Special Guests</span>
+          <h2 id="committee-heading" class="section-title">The Birthday Committee</h2>
+        </div>
+
+        <div class="cat-squad-grid">
+          <div class="squad-card">
+            <img src="assets/cats/cat-cool.png" alt="Cool sticker with sunglasses" class="squad-cutout draggable-cat" title="Drag me!" />
+            <p class="squad-caption">"Looking cool on your birthday, Jayesh!"</p>
+          </div>
+          <div class="squad-card">
+            <img src="assets/cats/cat-beluga.png" alt="Polite smiling sticker" class="squad-cutout draggable-cat" title="Drag me!" />
+            <p class="squad-caption">"Polite reminder: eat extra cake today."</p>
+          </div>
+          <div class="squad-card">
+            <img src="assets/cats/cat-angry.png" alt="Grumpy sticker" class="squad-cutout draggable-cat" title="Drag me!" />
+            <p class="squad-caption">"Glad you clicked Yes, Jayesh!"</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <p>Made with endless love by your wife for <strong>Jayesh</strong> 🎀</p>
+        <button type="button" id="btn-replay" class="link-btn">Replay the surprise</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom-Left Speaker Toggle Button -->
+  <button type="button" id="btn-music" class="music-btn" hidden aria-pressed="true" aria-label="Turn music off" title="Toggle music">
+    🔊
+  </button>
+
+  <!-- Torn Paper Bottom Edge -->
+  <div class="torn-edge torn-edge--bottom" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path
+        class="torn-light"
+        d="M0,35 C65,24 125,44 190,32 C255,20 315,42 385,30 C455,18 520,44 590,32 C660,20 725,44 795,30 C865,16 930,42 1000,30 C1070,18 1135,44 1205,32 C1275,20 1355,40 1440,28 L1440,70 L0,70 Z"
+      />
+      <path
+        class="torn-dark"
+        d="M0,45 C70,34 135,54 205,42 C275,30 340,52 410,40 C480,28 545,52 615,40 C685,28 750,50 820,38 C890,26 955,50 1025,40 C1095,30 1160,52 1230,42 C1300,32 1370,48 1440,40 L1440,70 L0,70 Z"
+      />
+    </svg>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
